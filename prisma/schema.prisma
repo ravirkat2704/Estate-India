@@ -1,0 +1,5 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql" url = env("DATABASE_URL") }
+model Property { id String @id; title String; purpose String; category String; type String; price Decimal; priceType String; city String; locality String; area Int; bedrooms Int?; bathrooms Int?; amenities Json; images Json; availability String; publicationStatus String @default("draft"); featured Boolean @default(false); agentId String?; createdAt DateTime @default(now()); updatedAt DateTime @updatedAt }
+model Agent { id String @id; name String; email String?; phone String?; specialty String; bio String?; active Boolean @default(true); properties Property[] }
+model Enquiry { id String @id @default(cuid()); propertyId String?; name String; email String?; phone String?; type String; message String; status String @default("new"); createdAt DateTime @default(now()) }

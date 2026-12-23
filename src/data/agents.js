@@ -1,0 +1,26 @@
+export default [
+  {
+    id: 1,
+    name: 'Aarav Mehta',
+    role: 'Managing Partner — Residential & Land',
+    specialty: 'Luxury Villas, Bungalows & NA Plots',
+    languages: 'English, Hindi, Gujarati',
+    experience: '12+ Years · RERA Certified',
+    phone: '+91 98250 41209',
+    city: 'Ahmedabad, Vadodara & Mumbai',
+    bio: 'Specialises in bespoke family villas, Vastu-compliant heritage bungalows, clear-title NA plots, and NRI residential investments across Western India.',
+    image: '/images/agent-1.jpg',
+  },
+  {
+    id: 2,
+    name: 'Mira Deshmukh',
+    role: 'Principal Director — Luxury & Commercial',
+    specialty: 'Sky Residences, Penthouses & Grade-A Offices',
+    languages: 'English, Hindi, Marathi',
+    experience: '10+ Years · MahaRERA Registered',
+    phone: '+91 98201 77432',
+    city: 'Mumbai, Pune, Bengaluru & GIFT City',
+    bio: 'Advises discerning homebuyers, CXOs, and corporate occupiers on signature high-rise apartments, penthouses, and institutional commercial spaces.',
+    image: '/images/agent-2.jpg',
+  },
+];
