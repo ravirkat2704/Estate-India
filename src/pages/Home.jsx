@@ -21,7 +21,7 @@ import properties from '../data/properties';
 import { PropertyGrid } from '../components/PropertyCard';
 import { SearchBox } from '../components/SearchBox';
 import { EmiCalculator } from '../components/EmiCalculator';
-import { HeroSkyline3D } from '../components/HeroSkyline3D';
+import { ArchitecturalViewer3D } from '../components/ArchitecturalViewer3D';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -104,7 +104,6 @@ export default function Home() {
     <div ref={rootRef}>
       <section className="hero">
         <div className="heroImage" />
-        <HeroSkyline3D />
         <div className="heroContent">
           <div className="heroKicker heroAnim">RERA-VERIFIED INDIAN REAL ESTATE &amp; CO-LIVING</div>
           <h1 className="heroAnim">
@@ -227,6 +226,8 @@ export default function Home() {
           </div>
           <PropertyGrid items={featured} />
         </section>
+
+        <ArchitecturalViewer3D />
 
         <section className="categoryBand">
           <div className="section">

@@ -814,6 +814,127 @@ h2 i {
   color: #a8874f;
 }
 
+/* Interactive 3D Architectural Viewer Section */
+.arch3dSection {
+  background: linear-gradient(135deg, #0d1623 0%, #152438 100%);
+  color: white;
+  padding: 84px 6%;
+  border-top: 1px solid rgba(196, 164, 107, 0.25);
+  border-bottom: 1px solid rgba(196, 164, 107, 0.25);
+}
+.arch3dInner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 5%;
+  align-items: center;
+}
+.arch3dCopy h2 {
+  font: 400 clamp(32px, 3.6vw, 48px) / 1.13 'Playfair Display', serif;
+  margin: 12px 0 16px;
+}
+.arch3dCopy p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #cdd3da;
+  max-width: 480px;
+}
+.arch3dTabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 24px 0 16px;
+}
+.arch3dTabs button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 11px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e4e7eb;
+  transition: all 0.2s;
+}
+.arch3dTabs button svg {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.arch3dTabs button b {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+}
+.arch3dTabs button small {
+  display: block;
+  font-size: 9px;
+  color: #aab2bc;
+}
+.arch3dTabs button.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--midnight);
+}
+.arch3dTabs button.active svg,
+.arch3dTabs button.active small {
+  color: var(--midnight);
+}
+.arch3dToggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.arch3dToggles button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  background: rgba(16, 27, 42, 0.7);
+  border: 1px solid rgba(196, 164, 107, 0.45);
+  color: #efe7d6;
+  font-size: 11px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.arch3dToggles button.active {
+  background: rgba(196, 164, 107, 0.2);
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+.arch3dViewportWrap {
+  position: relative;
+  height: 440px;
+  background: radial-gradient(circle at 50% 45%, #1d314a 0%, #0d1623 78%);
+  border: 1px solid rgba(196, 164, 107, 0.35);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.arch3dViewport {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.arch3dViewport:active {
+  cursor: grabbing;
+}
+.arch3dHint {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  background: rgba(12, 21, 33, 0.84);
+  border: 1px solid rgba(196, 164, 107, 0.35);
+  color: #e5cfa3;
+  padding: 7px 12px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  pointer-events: none;
+}
+
 /* Category Band */
 .categoryBand {
   background: #f0ede6;
@@ -2290,8 +2411,12 @@ h2 i {
   .staticHero,
   .contactLayout,
   .agentGrid.twoCol,
-  .serviceGrid {
+  .serviceGrid,
+  .arch3dInner {
     grid-template-columns: 1fr;
+  }
+  .arch3dViewportWrap {
+    height: 340px;
   }
   .footerTop {
     flex-direction: column;
@@ -2337,8 +2462,15 @@ h2 i {
   .amenities,
   .formGrid,
   .emiFields,
-  .footerLinks {
+  .footerLinks,
+  .arch3dTabs {
     grid-template-columns: 1fr;
+  }
+  .arch3dSection {
+    padding: 58px 5%;
+  }
+  .arch3dViewportWrap {
+    height: 290px;
   }
   .filterBar {
     display: grid;
