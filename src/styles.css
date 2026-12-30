@@ -389,7 +389,7 @@ h2 i {
 }
 .heroBottom {
   position: absolute;
-  bottom: 24px;
+  bottom: 58px;
   left: 6%;
   right: 6%;
   display: flex;
@@ -397,6 +397,7 @@ h2 i {
   color: #d8d5ce;
   font-size: 9px;
   letter-spacing: 0.14em;
+  z-index: 2;
 }
 
 /* Search Box */
