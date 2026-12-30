@@ -301,7 +301,15 @@ button {
     linear-gradient(0deg, rgba(16, 27, 42, 0.72), transparent 34%),
     url('/images/hero-india.jpg') center 55% / cover;
   transform: scale(1.02);
-  animation: heroReveal 1.1s ease-out both;
+  animation: heroBreathe 18s ease-in-out infinite alternate;
+}
+@keyframes heroBreathe {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.08);
+  }
 }
 .hero3dCanvas {
   position: absolute;
@@ -644,10 +652,32 @@ h2 i {
   height: 100%;
   width: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform 0.55s ease, opacity 0.45s ease;
 }
-.propertyCard:hover .cardImage img {
-  transform: scale(1.045);
+.cardImage img.hoverImg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.propertyCard:hover .cardImage img.primaryImg {
+  transform: scale(1.05);
+}
+.propertyCard:hover .cardImage img.hoverImg {
+  opacity: 1;
+  transform: scale(1.05);
+}
+.photoCountPill {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: rgba(16, 27, 42, 0.78);
+  color: #f4efe6;
+  padding: 4px 8px;
+  font-size: 9px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 .badge,
 .featured,
@@ -915,6 +945,26 @@ h2 i {
   height: 100%;
   cursor: grab;
   touch-action: pan-y;
+  transition: opacity 0.3s ease;
+}
+.arch3dRealPhoto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: heroBreathe 14s ease-in-out infinite alternate;
+}
+.arch3dLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold);
+  border-bottom: 1px solid rgba(196, 164, 107, 0.5);
+  padding-bottom: 5px;
 }
 .arch3dViewport:active {
   cursor: grabbing;

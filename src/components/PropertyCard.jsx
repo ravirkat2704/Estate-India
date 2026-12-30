@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Compass,
   Utensils,
+  Images,
 } from 'lucide-react';
 import { useEstatelyStore } from '../store/useEstatelyStore';
 import { formatIndianPrice } from '../utils/format';
@@ -22,6 +23,7 @@ export function PropertyCard({ property, index = 0 }) {
   const isGirlsPg = property.type === 'PG (Girls)';
   const isBoysPg = property.type === 'PG (Boys)';
   const isPg = isGirlsPg || isBoysPg;
+  const hoverImage = property.gallery?.[1];
 
   return (
     <motion.article
@@ -37,7 +39,16 @@ export function PropertyCard({ property, index = 0 }) {
           loading="lazy"
           src={property.image}
           alt={`${property.title} in ${property.locality}, ${property.city}`}
+          className="primaryImg"
         />
+        {hoverImage && (
+          <img
+            loading="lazy"
+            src={hoverImage}
+            alt={`${property.title} interior view`}
+            className="hoverImg"
+          />
+        )}
         <span className={`badge ${isGirlsPg ? 'pgGirlsBadge' : isBoysPg ? 'pgBoysBadge' : ''}`}>
           {isGirlsPg ? 'GIRLS PG' : isBoysPg ? 'BOYS PG' : property.purpose}
         </span>
@@ -45,6 +56,11 @@ export function PropertyCard({ property, index = 0 }) {
         {property.verified && (
           <span className="reraPill" title={`ID: ${property.reraId}`}>
             <ShieldCheck size={11} /> {isPg ? 'VERIFIED PG' : 'RERA'}
+          </span>
+        )}
+        {property.gallery?.length > 1 && (
+          <span className="photoCountPill">
+            <Images size={10} /> {property.gallery.length}
           </span>
         )}
         <motion.button
