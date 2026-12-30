@@ -1,35 +1,55 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Heart, ArrowUpRight, MapPin, BedDouble, Maximize2, Scale, ShieldCheck, Compass } from 'lucide-react';
+import {
+  Heart,
+  ArrowUpRight,
+  MapPin,
+  BedDouble,
+  Maximize2,
+  Scale,
+  ShieldCheck,
+  Compass,
+  Utensils,
+} from 'lucide-react';
 import { useEstatelyStore } from '../store/useEstatelyStore';
 import { formatIndianPrice } from '../utils/format';
 
-export function PropertyCard({ property }) {
+export function PropertyCard({ property, index = 0 }) {
   const { savedIds, compareIds, toggleSaved, toggleCompare } = useEstatelyStore();
   const isSaved = savedIds.includes(property.id);
   const isCompared = compareIds.includes(property.id);
+  const isGirlsPg = property.type === 'PG (Girls)';
+  const isBoysPg = property.type === 'PG (Boys)';
+  const isPg = isGirlsPg || isBoysPg;
 
   return (
     <motion.article
       className="propertyCard"
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.35, ease: 'easeOut' }}
-      whileHover={{ y: -4 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.25), ease: [0.22, 1, 0.36, 1] }}
+      whileHover={{ y: -5 }}
     >
       <Link to={`/property/${property.id}`} className="cardImage">
-        <img loading="lazy" src={property.image} alt={`${property.title} in ${property.locality}, ${property.city}`} />
-        <span className="badge">{property.purpose}</span>
+        <img
+          loading="lazy"
+          src={property.image}
+          alt={`${property.title} in ${property.locality}, ${property.city}`}
+        />
+        <span className={`badge ${isGirlsPg ? 'pgGirlsBadge' : isBoysPg ? 'pgBoysBadge' : ''}`}>
+          {isGirlsPg ? 'GIRLS PG' : isBoysPg ? 'BOYS PG' : property.purpose}
+        </span>
         {property.featured && <span className="featured">SIGNATURE</span>}
         {property.verified && (
-          <span className="reraPill" title={`RERA ID: ${property.reraId}`}>
-            <ShieldCheck size={11} /> RERA
+          <span className="reraPill" title={`ID: ${property.reraId}`}>
+            <ShieldCheck size={11} /> {isPg ? 'VERIFIED PG' : 'RERA'}
           </span>
         )}
-        <button
+        <motion.button
           type="button"
+          whileTap={{ scale: 0.85 }}
           className={`heart ${isSaved ? 'active' : ''}`}
           aria-label={isSaved ? 'Remove from shortlist' : 'Save property'}
           onClick={(e) => {
@@ -39,7 +59,7 @@ export function PropertyCard({ property }) {
           }}
         >
           <Heart size={16} fill={isSaved ? 'currentColor' : 'none'} />
-        </button>
+        </motion.button>
       </Link>
 
       <div className="cardBody">
@@ -60,7 +80,13 @@ export function PropertyCard({ property }) {
           <span className="metaChip">
             <Compass size={11} /> {property.facing.split(' ')[0]}
           </span>
-          <span className="metaChip">{property.possession}</span>
+          {isPg ? (
+            <span className="metaChip pgMealChip">
+              <Utensils size={11} /> Meals &amp; Wi-Fi
+            </span>
+          ) : (
+            <span className="metaChip">{property.possession}</span>
+          )}
         </div>
 
         <div className="cardBottom">
@@ -71,7 +97,7 @@ export function PropertyCard({ property }) {
           <div className="quickSpecs">
             {property.beds > 0 && (
               <span>
-                <BedDouble size={14} /> {property.beds} BHK
+                <BedDouble size={14} /> {isPg ? 'AC Room' : `${property.beds} BHK`}
               </span>
             )}
             <span>
@@ -101,14 +127,14 @@ export function PropertyGrid({ items }) {
   if (!items.length) {
     return (
       <div className="empty">
-        No properties match those filters. Try clearing a filter or searching another Indian city.
+        No properties match those filters. Try clearing a filter or searching Anand, Vadodara, or Ahmedabad.
       </div>
     );
   }
   return (
     <div className="propertyGrid">
-      {items.map((p) => (
-        <PropertyCard key={p.id} property={p} />
+      {items.map((p, idx) => (
+        <PropertyCard key={p.id} property={p} index={idx} />
       ))}
     </div>
   );

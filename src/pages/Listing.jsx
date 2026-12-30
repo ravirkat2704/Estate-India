@@ -1,11 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import properties from '../data/properties';
 import { PropertyGrid } from '../components/PropertyCard';
 
 const QUICK_CATEGORIES = [
   { label: 'All Spaces', type: '' },
+  { label: 'All PGs', type: 'PG' },
+  { label: 'PG (Girls)', type: 'PG (Girls)' },
+  { label: 'PG (Boys)', type: 'PG (Boys)' },
   { label: 'Apartments', type: 'Apartment' },
   { label: 'Villas', type: 'Villa' },
   { label: 'Bungalows', type: 'Bungalow' },
@@ -17,6 +21,8 @@ const QUICK_CATEGORIES = [
   { label: 'Warehouses', type: 'Warehouse' },
 ];
 
+const HIGHLIGHT_CITIES = ['All Cities', 'Anand', 'Vadodara', 'Ahmedabad', 'Mumbai', 'Surat', 'Gandhinagar'];
+
 export default function Listing() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [q, setQ] = useState(searchParams.get('q') || '');
@@ -27,7 +33,6 @@ export default function Listing() {
   const [sort, setSort] = useState('Featured first');
   const [showAdvanced, setShowAdvanced] = useState(false);
 
-  // Sync local filter state when user clicks header/footer links while already on /properties
   useEffect(() => {
     setQ(searchParams.get('q') || '');
     setPurpose(searchParams.get('purpose') || '');
@@ -51,6 +56,8 @@ export default function Listing() {
       if (type) {
         if (type === 'Showroom') {
           if (p.type !== 'Showroom' && p.type !== 'Shop') return false;
+        } else if (type === 'PG') {
+          if (!p.type.toLowerCase().includes('pg')) return false;
         } else if (!p.type.toLowerCase().includes(type.toLowerCase())) {
           return false;
         }
@@ -87,14 +94,16 @@ export default function Listing() {
           Explore <i>properties.</i>
         </h1>
         <p>
-          RERA-verified residences, commercial towers, retail showrooms, warehouses, and NA plots across India.
+          RERA-verified residences, Anand–Vadodara–Ahmedabad new launches, Girls &amp; Boys PGs, commercial towers, and
+          NA plots.
         </p>
       </div>
 
-      {/* Horizontal scrollable quick-category chips (super mobile friendly) */}
+      {/* Horizontal scrollable quick-category chips with Framer Motion pill */}
       <div className="chipRow" role="tablist" aria-label="Property categories">
         {QUICK_CATEGORIES.map((cat) => {
-          const active = type.toLowerCase() === cat.type.toLowerCase() && (cat.type !== '' || type === '');
+          const active =
+            type.toLowerCase() === cat.type.toLowerCase() && (cat.type !== '' || type === '');
           return (
             <button
               key={cat.label}
@@ -102,7 +111,32 @@ export default function Listing() {
               className={`filterChip ${active ? 'active' : ''}`}
               onClick={() => setType(cat.type)}
             >
-              {cat.label}
+              {active && (
+                <motion.span
+                  layoutId="activeCategoryChip"
+                  className="chipActiveBg"
+                  transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                />
+              )}
+              <span className="chipText">{cat.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Quick City Selector Pills */}
+      <div className="cityChipRow" aria-label="Quick city filter">
+        {HIGHLIGHT_CITIES.map((c) => {
+          const val = c === 'All Cities' ? '' : c;
+          const active = city === val;
+          return (
+            <button
+              key={c}
+              type="button"
+              className={`cityMiniChip ${active ? 'active' : ''}`}
+              onClick={() => setCity(val)}
+            >
+              {c}
             </button>
           );
         })}
@@ -112,12 +146,17 @@ export default function Listing() {
         <label className="filterSearch">
           <Search size={17} />
           <input
-            placeholder="Search city, locality, project or Vastu facing…"
+            placeholder="Search Anand, Vadodara, Ahmedabad, Girls PG, Boys PG…"
             value={q}
             onChange={(e) => setQ(e.target.value)}
           />
           {q && (
-            <button type="button" className="clearInputBtn" onClick={() => setQ('')} aria-label="Clear search">
+            <button
+              type="button"
+              className="clearInputBtn"
+              onClick={() => setQ('')}
+              aria-label="Clear search"
+            >
               <X size={14} />
             </button>
           )}
@@ -134,12 +173,13 @@ export default function Listing() {
         <select value={purpose} onChange={(e) => setPurpose(e.target.value)} aria-label="Purpose">
           <option value="">Any purpose</option>
           <option value="Buy">Buy</option>
-          <option value="Rent">Rent</option>
+          <option value="Rent">Rent / PG</option>
           <option value="Lease">Lease</option>
         </select>
 
         <select value={type} onChange={(e) => setType(e.target.value)} aria-label="Property type">
           <option value="">All types</option>
+          <option value="PG">All PGs (Girls &amp; Boys)</option>
           {types.map((t) => (
             <option key={t} value={t}>
               {t}
@@ -170,6 +210,7 @@ export default function Listing() {
             Maximum Budget (₹)
             <select value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)}>
               <option value="">No upper limit</option>
+              <option value="15000">Up to ₹15,000 / mo (PGs)</option>
               <option value="100000">Up to ₹1 Lakh / mo (Rent/Lease)</option>
               <option value="300000">Up to ₹3 Lakhs / mo (Rent/Lease)</option>
               <option value="10000000">Up to ₹1 Cr</option>

@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowUpRight,
   ArrowRight,
@@ -13,48 +15,113 @@ import {
   Store,
   MapPinned,
   Star,
+  Users,
 } from 'lucide-react';
 import properties from '../data/properties';
 import { PropertyGrid } from '../components/PropertyCard';
 import { SearchBox } from '../components/SearchBox';
 import { EmiCalculator } from '../components/EmiCalculator';
+import { HeroSkyline3D } from '../components/HeroSkyline3D';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const PROPERTY_TYPES_STRIP = [
   { label: 'Luxury Villas', type: 'Villa', icon: HomeIcon },
   { label: 'Apartments', type: 'Apartment', icon: Building2 },
+  { label: 'PG (Girls)', type: 'PG (Girls)', icon: Users },
+  { label: 'PG (Boys)', type: 'PG (Boys)', icon: Users },
   { label: 'Penthouses', type: 'Penthouse', icon: Star },
   { label: 'Bungalows', type: 'Bungalow', icon: Landmark },
   { label: 'Farmhouses', type: 'Farmhouse', icon: Trees },
   { label: 'NA Plots & Land', type: 'Plot', icon: MapPinned },
   { label: 'Grade-A Offices', type: 'Commercial Office', icon: Building2 },
-  { label: 'Showrooms & Retail', type: 'Showroom', icon: Store },
+  { label: 'Showrooms', type: 'Showroom', icon: Store },
   { label: 'Warehouses', type: 'Warehouse', icon: Warehouse },
 ];
 
 export default function Home() {
+  const rootRef = useRef(null);
   const featured = properties.filter((p) => p.featured);
+  const gujaratSpotlight = properties
+    .filter((p) => ['Anand', 'Vadodara', 'Ahmedabad'].includes(p.city) && (p.type.includes('PG') || Number(p.id.split('-')[1]) >= 121))
+    .slice(0, 6);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('.heroAnim', {
+        y: 28,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.11,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+
+      gsap.from('.searchWrap', {
+        y: 24,
+        opacity: 0,
+        duration: 0.75,
+        delay: 0.35,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+
+      gsap.from('.editorialImage, .editorialCopy', {
+        scrollTrigger: { trigger: '.editorial', start: 'top 82%', once: true },
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+      });
+
+      gsap.from('.trustStatCard', {
+        scrollTrigger: { trigger: '.trustStatsBand', start: 'top 85%', once: true },
+        y: 22,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.1,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+      });
+
+      gsap.from('.experiencePhoto, .experienceText', {
+        scrollTrigger: { trigger: '.experience', start: 'top 80%', once: true },
+        y: 28,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.16,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+      });
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <>
+    <div ref={rootRef}>
       <section className="hero">
         <div className="heroImage" />
+        <HeroSkyline3D />
         <div className="heroContent">
-          <div className="heroKicker">RERA-VERIFIED INDIAN REAL ESTATE ADVISORY</div>
-          <h1>
+          <div className="heroKicker heroAnim">RERA-VERIFIED INDIAN REAL ESTATE &amp; CO-LIVING</div>
+          <h1 className="heroAnim">
             Spaces to live.
             <br />
             <i>Legacies to build.</i>
           </h1>
-          <p>
-            Curated luxury residences, Vastu-compliant bungalows, Grade-A commercial offices, and clear-title NA land
-            across India’s premier growth corridors.
+          <p className="heroAnim">
+            Curated luxury residences, new landmark towers, verified Girls &amp; Boys PGs, and Grade-A offices across
+            Anand, Vadodara, Ahmedabad, Mumbai, and Bengaluru.
           </p>
-          <div className="heroCtas">
+          <div className="heroCtas heroAnim">
             <Link to="/properties" className="goldBtn">
               Explore properties <ArrowUpRight size={17} />
             </Link>
-            <Link to="/contact" className="textBtn">
-              Book private consultation <ArrowRight size={16} />
+            <Link to="/properties?type=PG" className="textBtn">
+              Browse Girls &amp; Boys PGs <ArrowRight size={16} />
             </Link>
           </div>
         </div>
@@ -62,8 +129,8 @@ export default function Home() {
           01 — 04 <span /> SIGNATURE COLLECTION
         </div>
         <div className="heroBottom">
-          <span>MUMBAI · AHMEDABAD · BENGALURU · DELHI NCR · PUNE · GIFT CITY</span>
-          <span>100% RERA &amp; TITLE VERIFIED</span>
+          <span>ANAND · VADODARA · AHMEDABAD · MUMBAI · BENGALURU · GIFT CITY</span>
+          <span>100% RERA &amp; PG VERIFIED</span>
         </div>
       </section>
 
@@ -71,7 +138,7 @@ export default function Home() {
         <SearchBox />
       </div>
 
-      {/* All Real Estate Types Quick Strip */}
+      {/* All Real Estate Types + PG Quick Strip */}
       <section className="typeStripWrap">
         <div className="typeStrip">
           {PROPERTY_TYPES_STRIP.map(({ label, type, icon: Icon }) => (
@@ -99,14 +166,17 @@ export default function Home() {
               </h2>
             </div>
             <p>
-              From Worli sea-facing sky residences to Ambli courtyard villas and GIFT City offices, every address is
-              vetted for title clarity, Vastu harmony, and long-term value.
+              From new sky-deck towers in Ahmedabad and Vadodara to student-friendly Girls &amp; Boys PGs in Vallabh
+              Vidyanagar, every address is vetted for safety, Vastu, and value.
             </p>
           </div>
 
           <div className="editorial">
             <div className="editorialImage">
-              <img src="/images/interior-living.jpg" alt="Bespoke Indian luxury living room with teak and brass accents" />
+              <img
+                src="/images/interior-living.jpg"
+                alt="Bespoke Indian luxury living room with teak and brass accents"
+              />
               <span>01 / ARCHITECTURAL &amp; VASTU VETTED SPACES</span>
             </div>
             <div className="editorialCopy">
@@ -118,13 +188,29 @@ export default function Home() {
               </h3>
               <p>
                 We pair warm Indian hospitality with institutional due diligence—verifying RERA registrations, carpet
-                area ratios, and legal titles before any property enters our portfolio.
+                area ratios, biometric PG security, and legal titles before any property enters our portfolio.
               </p>
               <Link to="/properties">
                 Discover the collection <ArrowRight size={16} />
               </Link>
             </div>
           </div>
+        </section>
+
+        {/* New Buildings & Verified PGs in Anand, Vadodara & Ahmedabad */}
+        <section className="section featuredSection" style={{ paddingTop: 10 }}>
+          <div className="sectionHead">
+            <div>
+              <div className="eyebrow gold">ANAND · VADODARA · AHMEDABAD</div>
+              <h2>
+                New launches &amp; <i>verified PGs</i>
+              </h2>
+            </div>
+            <Link className="underLink" to="/properties?type=PG">
+              Explore all Girls &amp; Boys PGs <ArrowUpRight size={16} />
+            </Link>
+          </div>
+          <PropertyGrid items={gujaratSpotlight} />
         </section>
 
         <section className="section featuredSection">
@@ -151,7 +237,7 @@ export default function Home() {
             <div className="categoryGrid fourCol">
               {[
                 ['Homes & Villas to Buy', '/properties?purpose=Buy', '/images/villa.jpg'],
-                ['Curated Rentals', '/properties?purpose=Rent', '/images/apartment.jpg'],
+                ['Girls & Boys PGs', '/properties?type=PG', '/images/interior-living.jpg'],
                 ['Commercial & GIFT City', '/properties?type=Commercial', '/images/office.jpg'],
                 ['NA Plots & Farmhouses', '/properties?type=Plot', '/images/plot.jpg'],
               ].map(([name, url, img], i) => (
@@ -175,8 +261,8 @@ export default function Home() {
             {[
               ['₹1,250+ Cr', 'Advisory Volume Across Residential & Commercial'],
               ['100% RERA', 'Every Listing Screened for Title & Compliance'],
-              ['8+ Cities', 'Mumbai, Ahmedabad, Bengaluru, NCR, Pune & More'],
-              ['End-to-End', 'Site Visits, Legal Due Diligence & Home Loans'],
+              ['Anand to Mumbai', 'Dedicated Coverage in Anand, Vadodara & Ahmedabad'],
+              ['Girls & Boys PGs', 'Biometric Security, Meals & Wi-Fi Included'],
             ].map(([stat, label]) => (
               <div key={stat} className="trustStatCard">
                 <strong>{stat}</strong>
@@ -191,28 +277,28 @@ export default function Home() {
             <img src="/images/penthouse.jpg" alt="Indian luxury penthouse terrace at sunset" loading="lazy" />
           </div>
           <div className="experienceText">
-            <div className="eyebrow gold">BUILT FOR SERIOUS BUYERS &amp; INVESTORS</div>
+            <div className="eyebrow gold">BUILT FOR FAMILIES, STUDENTS &amp; INVESTORS</div>
             <h2>
               Your next chapter
               <br />
               <i>starts with clarity.</i>
             </h2>
             <p>
-              Whether you are acquiring a family bungalow, leasing a Grade-A floor in GIFT City, or investing in NA
-              land, our platform gives you transparent specs and instant side-by-side comparison.
+              Whether you are acquiring a family bungalow in Vadodara, booking a safe Girls or Boys PG near Vallabh
+              Vidyanagar, or leasing a Grade-A floor in Ahmedabad, compare every detail side by side.
             </p>
             <ul>
               <li>
                 <Check /> RERA ID, Carpet vs. Super Built-up &amp; Vastu Facing upfront
               </li>
               <li>
-                <Check /> Shortlist favourites &amp; compare up to 4 properties side by side
+                <Check /> Dedicated Girls &amp; Boys PG filter with meals &amp; biometric safety details
               </li>
               <li>
                 <Check /> Instant private site visit &amp; video walkthrough scheduling
               </li>
               <li>
-                <Check /> Dedicated NRI &amp; corporate relocation advisory desk
+                <Check /> Shortlist favourites &amp; compare up to 4 properties side by side
               </li>
             </ul>
             <Link to="/properties" className="darkBtn">
@@ -254,6 +340,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-    </>
+    </div>
   );
 }

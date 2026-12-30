@@ -30,7 +30,7 @@ export function SearchBox() {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Mumbai, Ahmedabad, GIFT City, Indiranagar…"
+            placeholder="Anand, Vadodara, Ahmedabad, Girls PG, GIFT City…"
           />
         </div>
       </label>
@@ -47,6 +47,7 @@ export function SearchBox() {
         <span>PROPERTY TYPE</span>
         <select value={type} onChange={(e) => setType(e.target.value)}>
           <option value="">All Property Types</option>
+          <option value="PG">All PGs (Girls &amp; Boys)</option>
           {propertyTypes.map((t) => (
             <option key={t} value={t}>
               {t}

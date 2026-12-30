@@ -3,9 +3,26 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview" },
-  "dependencies": {
-    "@vitejs/plugin-react": "latest", "vite": "latest", "react": "latest", "react-dom": "latest", "react-router-dom": "latest", "lucide-react": "latest", "framer-motion": "latest", "zustand": "latest", "react-hook-form": "latest", "zod": "latest", "@hookform/resolvers": "latest", "gsap": "latest", "tailwindcss": "latest", "@tailwindcss/vite": "latest"
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
-  "devDependencies": {}
+  "dependencies": {
+    "@hookform/resolvers": "latest",
+    "@tailwindcss/vite": "latest",
+    "@vitejs/plugin-react": "latest",
+    "framer-motion": "latest",
+    "gsap": "latest",
+    "lucide-react": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "react-hook-form": "latest",
+    "react-router-dom": "latest",
+    "tailwindcss": "latest",
+    "three": "^0.188.0",
+    "vite": "latest",
+    "zod": "latest",
+    "zustand": "latest"
+  }
 }
